@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Collaboration Hub - Gemini, ChatGPT & Copilot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .ai-typing {
+            animation: typing 0.8s infinite;
+        }
+        
+        @keyframes typing {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        
+        .response-container {
+            transition: all 0.3s ease;
+        }
+        
+        .ai-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900">AI Collaboration Hub</h1>
+                </div>
+                <div class="flex space-x-2">
+                    <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                    <span class="text-sm text-gray-600">All systems operational</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Search Section -->
+        <div class="bg-white rounded-2xl shadow-xl p-6 mb-8 border border-gray-200">
+            <div class="text-center mb-6">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Ask Anything</h2>
+                <p class="text-gray-600">Get collaborative insights from Gemini, ChatGPT, and Copilot simultaneously</p>
+            </div>
+            
+            <div class="relative max-w-3xl mx-auto">
+                <div class="flex items-center">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="What would you like to know? Ask anything..."
+                        class="w-full px-6 py-4 text-lg border border-gray-300 rounded-l-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                    >
+                    <button 
+                        onclick="handleSearch()"
+                        class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 text-lg font-semibold rounded-r-2xl hover:from-blue-700 hover:to-purple-700 transition-all duration-200"
+                    >
+                        Search
+                    </button>
+                </div>
+                
+                <div class="mt-4 flex justify-center space-x-4">
+                    <span class="text-sm text-gray-500">Try: "Explain quantum computing"</span>
+                    <span class="text-sm text-gray-500">"Write a Python function for..."</span>
+                    <span class="text-sm text-gray-500">"Create a marketing strategy for..."</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Responses Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Gemini Card -->
+            <div class="ai-card bg-white rounded-2xl shadow-lg border border-purple-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-purple-600 to-purple-700 p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-white font-semibold text-lg">Google Gemini</h3>
+                    </div>
+                </div>
+                <div id="geminiResponse" class="p-6 min-h-[300px] response-container">
+                    <div class="text-center text-gray-400 py-12">
+                        <svg class="w-12 h-12 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="AIzaSyBQND78UHWPwn2fFdo8xPX4oaWed2ShcwE"></path>
+                        </svg>
+                        <p>Waiting for your question...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ChatGPT Card -->
+            <div class="ai-card bg-white rounded-2xl shadow-lg border border-green-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-green-600 to-green-700 p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-white font-semibold text-lg">ChatGPT</h3>
+                    </div>
+                </div>
+                <div id="chatgptResponse" class="p-6 min-h-[300px] response-container">
+                    <div class="text-center text-gray-400 py-12">
+                        <svg class="w-12 h-12 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                        </svg>
+                        <p>Ready to help with your query...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copilot Card -->
+            <div class="ai-card bg-white rounded-2xl shadow-lg border border-blue-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-white font-semibold text-lg">GitHub Copilot</h3>
+                    </div>
+                </div>
+                <div id="copilotResponse" class="p-6 min-h-[300px] response-container">
+                    <div class="text-center text-gray-400 py-12">
+                        <svg class="w-12 h-12 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                        <p>Waiting to assist with code and development...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Combined Insights Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 border border-gray-200">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-10 h-10 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Combined AI Insights</h2>
+            </div>
+            <div id="combinedResponse" class="min-h-[150px] bg-gray-50 rounded-xl p-6 border border-dashed border-gray-300">
+                <p class="text-gray-400 text-center py-8">Integrating perspectives from all three AI assistants will appear here...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center text-gray-600">
+                <p>Powered by the collaborative intelligence of Gemini, ChatGPT, and Copilot</p>
+                <p class="mt-2 text-sm">This is a demonstration interface - responses are simulated for demonstration purposes</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) return;
+
+            // Clear previous responses
+            document.getElementById('geminiResponse').innerHTML = getTypingIndicator('Gemini');
+            document.getElementById('chatgptResponse').innerHTML = getTypingIndicator('ChatGPT');
+            document.getElementById('copilotResponse').innerHTML = getTypingIndicator('Copilot');
+            document.getElementById('combinedResponse').innerHTML = '<p class="text-gray-400 text-center py-8">Analyzing responses from all assistants...</p>';
+
+            // Simulate AI responses with different timing
+            setTimeout(() => simulateGeminiResponse(query), 1000 + Math.random() * 500);
+            setTimeout(() => simulateChatGPTResponse(query), 1500 + Math.random() * 500);
+            setTimeout(() => simulateCopilotResponse(query), 2000 + Math.random() * 500);
+            setTimeout(() => generateCombinedResponse(), 3000);
+        }
+
+        function getTypingIndicator(aiName) {
+            return `
+                <div class="flex items-center justify-center h-full">
+                    <div class="text-center">
+                        <div class="flex justify-center space-x-1 mb-3">
+                            <div class="w-2 h-2 bg-gray-400 rounded-full ai-typing" style="animation-delay: 0s"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full ai-typing" style="animation-delay: 0.2s"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full ai-typing" style="animation-delay: 0.4s"></div>
+                        </div>
+                        <p class="text-gray-500 text-sm">${aiName} is thinking...</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function simulateGeminiResponse(query) {
+            const responses = {
+                'quantum computing': `Quantum computing leverages quantum mechanics to process information. Unlike classical computers using bits (0/1), quantum computers use qubits that can exist in multiple states simultaneously through superposition. This allows quantum computers to solve certain problems exponentially faster. Key concepts include entanglement and quantum interference. Current applications include cryptography, drug discovery, and optimization problems.`,
+                'python function': `Here's an efficient Python function template:\n\n\`\`\`python\ndef efficient_function(data, params=None):\n    \"\"\"\n    Comprehensive function with error handling and optimization.\n    \n    Args:\n        data: Input data to process\n        params: Optional parameters dictionary\n    \n    Returns:\n        Processed result with metadata\n    \"\"\"\n    try:\n        # Input validation\n        if not data:\n            raise ValueError(\"Data cannot be empty\")\n        \n        # Core processing logic\n        result = process_data(data, params)\n        \n        return {\n            'success': True,\n            'result': result,\n            'metadata': get_processing_metadata()\n        }\n    except Exception as e:\n        return {\n            'success': False,\n            'error': str(e),\n            'suggestion': 'Check input format and try again'\n        }\n\`\`\``,
+                'marketing strategy': `A modern marketing strategy should integrate:\n\n1. **Data-Driven Insights**: Leverage analytics to understand customer behavior\n2. **Multi-Channel Approach**: Combine social media, email, SEO, and content marketing\n3. **Personalization**: Use AI to deliver tailored experiences\n4. **Agile Methodology**: Continuously test and optimize campaigns\n5. **Brand Storytelling**: Create authentic narratives that resonate emotionally\n\nKey metrics: ROI, customer acquisition cost, lifetime value, and engagement rates.`
+            };
+
+            const defaultResponse = `I've analyzed your query about "${query}". This appears to be a complex topic that requires consideration of multiple perspectives. Based on my analysis, I recommend approaching this with a structured methodology that considers both theoretical frameworks and practical implementations. The key insights suggest that success in this area depends on understanding fundamental principles while adapting to specific contextual factors.`;
+
+            const response = responses[query.toLowerCase()] || defaultResponse;
+            document.getElementById('geminiResponse').innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-gray-900 whitespace-pre-line">${response}</p>
+                        </div>
+                    </div>
+                    <div class="bg-purple-50 rounded-lg p-3 border border-purple-200">
+                        <p class="text-sm text-purple-700">💡 Gemini Insight: Consider the broader implications and long-term trends related to this topic.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function simulateChatGPTResponse(query) {
+            const responses = {
+                'quantum computing': `Quantum computing represents a paradigm shift in computational capabilities. Here's what makes it revolutionary:\n\n• Superposition: Qubits can represent 0 and 1 simultaneously\n• Entanglement: Qubits can be correlated in ways classical bits cannot\n• Quantum interference: Allows probabilistic cancellation and reinforcement\n\nPractical applications include:\n- Breaking current encryption standards (Shor's algorithm)\n- Drug discovery and material science simulations\n- Optimization problems in logistics and finance\n- Machine learning acceleration\n\nThe field is still emerging, with companies like Google, IBM, and Rigetti leading development.`;
+                'python function': `Here's a robust Python function implementation:\n\n\`\`\`python\nfrom typing import Any, Dict, Optional\nimport logging\n\nlogger = logging.getLogger(__name__)\n\ndef comprehensive_function(\n    input_data: Any,\n    configuration: Optional[Dict[str, Any]] = None,\n    **kwargs\n) -> Dict[str, Any]:\n    \"\"\"\n    Advanced function with comprehensive error handling and optimization.\n    \n    Features:\n    - Type hints for better IDE support\n    - Flexible configuration system\n    - Detailed logging\n    - Graceful error handling\n    - Extensible through kwargs\n    \"\"\"\n    \n    # Default configuration\n    config = {\n        'timeout': 30,\n        'retries': 3,\n        'validation_strict': True,\n        **(configuration or {})\n    }\n    \n    try:\n        # Input validation phase\n        validate_input(input_data, config)\n        \n        # Core processing with retry logic\n        result = execute_with_retries(\n            process_core_logic,\n            args=(input_data,),\n            kwargs=kwargs,\n            max_retries=config['retries']\n        )\n        \n        return {\n            'status': 'success',\n            'data': result,\n            'metadata': generate_metadata(),\n            'timestamp': datetime.now().isoformat()\n        }\n        \n    except ValidationError as e:\n        logger.warning(f\"Validation failed: {e}\")\n        return {'status': 'error', 'type': 'validation', 'message': str(e)}\n    except Exception as e:\n        logger.error(f\"Unexpected error: {e}\")\n        return {'status': 'error', 'type': 'unexpected', 'message': str(e)}\n\`\`\``,
+                'marketing strategy': `A successful marketing strategy in 2024 requires:\n\n📊 **Data Integration**:\n- Unified customer data platform\n- Real-time analytics dashboard\n- Predictive modeling for customer behavior\n\n🎯 **Channel Strategy**:\n- TikTok/Reels for Gen Z engagement\n- LinkedIn for B2B outreach\n- Email nurturing sequences\n- SEO-optimized content hub\n\n🤖 **AI Integration**:\n- ChatGPT for content creation\n- Predictive analytics for personalization\n- Automated A/B testing\n\n📈 **Measurement Framework**:\n- Attribution modeling\n- Customer lifetime value tracking\n- ROI calculation per channel\n- Brand sentiment analysis`
+            };
+
+            const defaultResponse = `I've analyzed your query about "${query}" from multiple angles. This is a fascinating topic that intersects several domains. My analysis suggests that the most effective approach combines:\n\n1. Foundational principles from established research\n2. Current industry best practices\n3. Emerging trends and innovations\n4. Practical implementation considerations\n\nThe key insight is that success depends on balancing theoretical understanding with hands-on experimentation.`;
+            
+            const response = responses[query.toLowerCase()] || defaultResponse;
+            document.getElementById('chatgptResponse').innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-gray-900 whitespace-pre-line">${response}</p>
+                        </div>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-3 border border-green-200">
+                        <p class="text-sm text-green-700">💡 ChatGPT Perspective: This approach aligns with current industry trends and academic research.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function simulateCopilotResponse(query) {
+            const responses = {
+                'quantum computing': `For quantum computing development, consider this architecture:\n\n\`\`\`python\n# Quantum circuit example using Qiskit\nfrom qiskit import QuantumCircuit, transpile\nfrom qiskit_aer import AerSimulator\nfrom qiskit.visualization import plot_histogram\n\n# Create a quantum circuit with 2 qubits\nqc = QuantumCircuit(2)\n\n# Apply Hadamard gate to create superposition\nqc.h(0)\n\n# Apply CNOT gate for entanglement\nqc.cx(0, 1)\n\n# Measure the qubits\nqc.measure_all()\n\n# Execute on simulator\nsimulator = AerSimulator()\ncompiled_circuit = transpile(qc, simulator)\nresult = simulator.run(compiled_circuit).result()\ncounts = result.get_counts()\n\nprint(\"Measurement results:\", counts)\n\`\`\`\n\nKey development considerations:\n- Use established frameworks (Qiskit, Cirq, PennyLane)\n- Implement error correction early\n- Focus on algorithm design over hardware limitations\n- Consider hybrid quantum-classical approaches`,
+                'python function': `Here's an optimized production-ready function:\n\n\`\`\`python\nfrom functools import lru_cache\nfrom datetime import datetime\nfrom typing import Generic, TypeVar, Callable\nimport asyncio\n\nT = TypeVar('T')\nR = TypeVar('R')\n\nclass AdvancedFunctionHandler(Generic[T, R]):\n    \"\"\"\n    Enterprise-grade function handler with:\n    - Async support\n    - Caching\n    - Metrics\n    - Circuit breaker pattern\n    - Comprehensive logging\n    \"\"\"\n    \n    def __init__(self, func: Callable[[T], R], cache_size: int = 128):\n        self.func = func\n        self.cache = lru_cache(maxsize=cache_size)(func)\n        self.metrics = {'calls': 0, 'errors': 0, 'cache_hits': 0}\n    \n    async def execute_async(self, input_data: T) -> R:\n        \"\"\"Execute function asynchronously with error handling\"\"\"\n        self.metrics['calls'] += 1\n        try:\n            # Check cache first for synchronous operations\n            if not asyncio.iscoroutinefunction(self.func):\n                result = self.cache(input_data)\n                self.metrics['cache_hits'] += 1\n                return result\n            \n            # Execute async function\n            return await self.func(input_data)\n        except Exception as e:\n            self.metrics['errors'] += 1\n            logger.error(f\"Execution failed: {e}\")\n            raise\n\`\`\``,
+                'marketing strategy': `For technical marketing implementation:\n\n\`\`\`python\n# Marketing automation framework\nclass MarketingAutomation:\n    def __init__(self):\n        self.campaigns = []\n        self.analytics = MarketingAnalytics()\n    \n    def create_campaign(self, strategy: Dict) -> Campaign:\n        \"\"\"\n        Automated campaign creation with AI optimization\n        \"\"\"\n        campaign = Campaign(strategy)\n        \n        # AI-powered content generation\n        campaign.content = self.generate_ai_content(strategy)\n        \n        # Multi-channel deployment\n        self.deploy_to_channels(campaign)\n        \n        return campaign\n    \n    def generate_ai_content(self, strategy: Dict) -> List[Content]:\n        \"\"\"Generate content using NLP and machine learning\"\"\"\n        # Implementation using transformers library\n        pass\n\n# Integration with analytics platforms\nclass MarketingAnalytics:\n    def track_roi(self, campaign: Campaign) -> Dict:\n        \"\"\"Real-time ROI calculation with predictive analytics\"\"\"\n        return {\n            'roi': self.calculate_roi(campaign),\n            'predictions': self.predict_future_performance(campaign)\n        }\n\`\`\`\n\nKey technical requirements:\n- Real-time data pipeline\n- ML model for prediction\n- API integrations\n- Scalable cloud infrastructure`
+            };
+
+            const defaultResponse = `From a development perspective, here's how to approach "${query}":\n\n\`\`\`python\n# Architecture overview for ${query} solution\nclass SolutionArchitecture:\n    \"\"\"\n    Scalable architecture implementing best practices:\n    - Microservices design\n    - Event-driven architecture\n    - Continuous deployment pipeline\n    - Monitoring and observability\n    \"\"\"\n    \n    def __init__(self):\n        self.components = self.initialize_components()\n        self.monitoring = MonitoringSystem()\n    \n    def initialize_components(self) -> Dict[str, Component]:\n        \"\"\"Initialize all system components with dependency injection\"\"\"\n        return {\n            'api_gateway': APIGateway(),\n            'processing_engine': ProcessingEngine(),\n            'data_layer': DataAccessLayer(),\n            'cache_layer': RedisCache()\n        }\n\n# Key implementation considerations:\n# 1. Use containerization (Docker)\n# 2. Implement CI/CD pipelines\n# 3. Add comprehensive testing\n# 4. Include performance monitoring\n# 5. Plan for scalability from day one\n\`\`\``;
+            
+            const response = responses[query.toLowerCase()] || defaultResponse;
+            document.getElementById('copilotResponse').innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-gray-900 whitespace-pre-line">${response}</p>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 rounded-lg p-3 border border-blue-200">
+                        <p class="text-sm text-blue-700">💡 Copilot Recommendation: Implement with testing and monitoring from the start.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateCombinedResponse() {
+            const query = document.getElementById('searchInput').value.trim();
+            const combinedInsights = {
+                'quantum computing': `## Integrated Quantum Computing Strategy\n\n**Gemini Perspective**: Focuses on fundamental quantum principles and theoretical foundations\n**ChatGPT Insight**: Emphasizes practical applications and current industry landscape\n**Copilot Approach**: Provides implementation frameworks and development best practices\n\n**Recommended Action Plan**:\n1. Start with Qiskit/Cirq for hands-on learning\n2. Focus on specific use cases (encryption, optimization)\n3. Build hybrid quantum-classical solutions\n4. Implement robust error handling from day one\n\n**Key Takeaway**: Quantum computing requires combining theoretical understanding with practical implementation skills.`,
+                'python function': `## Comprehensive Function Development\n\n**Gemini's Foundation**: Stresses clean architecture and error handling\n**ChatGPT's Enhancement**: Adds type safety and advanced features\n**Copilot's Production Ready**: Implements caching, async, and enterprise patterns\n\n**Best Practices Synthesis**:\n- Use type hints and comprehensive documentation\n- Implement caching for performance\n- Add proper error handling and logging\n- Consider async/await for I/O operations\n- Include testing and monitoring hooks\n\n**Architecture Recommendation**:\nStart with Gemini's structure, enhance with ChatGPT's features, and productionize with Copilot's patterns.`,
+                'marketing strategy': `## Unified Marketing Technology Stack\n\n**Gemini's Framework**: Strategic multi-channel approach\n**ChatGPT's Data Focus**: Analytics and measurement framework\n**Copilot's Technical Implementation**: Automation and AI integration\n\n**Integrated Solution**:\n1. **Data Layer**: Unified customer data platform (Copilot)\n2. **Execution**: Multi-channel orchestration (Gemini)\n3. **Optimization**: AI-driven personalization (ChatGPT)\n4. **Measurement**: Real-time ROI tracking (All)\n\n**Implementation Roadmap**:\n- Phase 1: Data integration and foundation\n- Phase 2: Channel automation\n- Phase 3: AI optimization\n- Phase 4: Advanced analytics`
+            };
+
+            const defaultCombined = `## Collaborative AI Insights\n\n**Gemini Contribution**: Provides foundational understanding and theoretical framework\n**ChatGPT Enhancement**: Adds practical applications and current industry context\n**Copilot Implementation**: Delivers technical architecture and development best practices\n\n**Synthesized Recommendation**:\nThe most effective approach combines:\n1. Gemini's strategic framework\n2. ChatGPT's practical insights\n3. Copilot's technical implementation\n\n**Next Steps**:\n- Develop a phased implementation plan\n- Establish clear success metrics\n- Build with scalability in mind\n- Incorporate continuous feedback loops`;
+
+            const response = combinedInsights[query.toLowerCase()] || defaultCombined;
+            document.getElementById('combinedResponse').innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg p-4 border border-indigo-200">
+                        <h4 class="font-semibold text-indigo-900 mb-2">Integrated AI Analysis Complete</h4>
+                        <p class="text-gray-700 whitespace-pre-line">${response}</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">Gemini</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">ChatGPT</span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Copilot</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Enable search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleSearch();
+            }
+        });
+    </script>
+</body>
+</html>
+
